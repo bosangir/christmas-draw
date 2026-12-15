@@ -1,6 +1,19 @@
 const byId = id => document.getElementById(id);
 const demo = !DRAW_ENDPOINT;
 const storageId = demo ? 'christmas-draw-practice-mixed' : 'christmas-draw:' + DRAW_ENDPOINT;
+
+// Release the organiser's practice pick once per browser, keeping all other claims.
+if (demo && !localStorage.getItem(storageId + ':tally-practice-released')) {
+  const prior = JSON.parse(localStorage.getItem(storageId) || '[]');
+  const tally = people.indexOf('Tally');
+  const testPick = prior.find(pick => pick.giver === tally);
+  if (testPick) {
+    localStorage.setItem(storageId + ':tally-practice-backup', JSON.stringify(testPick));
+    localStorage.setItem(storageId, JSON.stringify(prior.filter(pick => pick.giver !== tally)));
+  }
+  localStorage.setItem(storageId + ':tally-practice-released', 'yes');
+}
+
 let giver = null;
 let busy = false;
 let refreshing = false;
