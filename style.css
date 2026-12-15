@@ -29,6 +29,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #4479bd; outline-
 .result { border-radius: 14px; padding: 14px; text-align: center; background: #e6ecdb; color: #194733; }
 .result strong { font-size: 1.65rem; display: block; margin-top: 4px; }
 #status { min-height: 1.4em; margin: 12px 0 0; font-size: .9rem; }
-#reset, #retry { border: 0; padding: 5px 0; background: transparent; color: #5b4530; text-decoration: underline; font-size: .85rem; }
+#shuffle, #retry { border: 0; padding: 5px 0; background: transparent; color: #5b4530; text-decoration: underline; font-size: .85rem; }
 @media (max-width: 670px) { main { padding: 27px 12px; } .draw-layout { grid-template-columns: 1fr; } .people { grid-template-columns: repeat(auto-fit, minmax(97px, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

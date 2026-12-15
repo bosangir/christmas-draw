@@ -14,7 +14,6 @@ if (!key) {
 }
 
 byId('demo').hidden = !demo;
-byId('reset').hidden = !demo;
 
 const radios = people.map((name, index) => {
   const label = document.createElement('label');
@@ -63,6 +62,7 @@ function render() {
     tile.disabled = busy || !ready || giver === null || alreadyDrawn;
   });
   byId('letters').hidden = available === 0;
+  byId('shuffle').disabled = busy || !ready || available < 2;
   const result = byId('result');
   result.hidden = !view.pick;
   if (view.pick) {
@@ -129,12 +129,22 @@ async function refresh(letter) {
 const savedGiver = sessionStorage.getItem(storageId + ':giver');
 if (savedGiver !== null && people[Number(savedGiver)]) giver = Number(savedGiver);
 byId('retry').addEventListener('click', () => refresh());
-byId('reset').addEventListener('click', () => {
-  localStorage.removeItem(storageId);
-  sessionStorage.removeItem(storageId + ':giver');
-  giver = null;
-  view = { taken: [], drawn: [] };
-  refresh();
+byId('shuffle').addEventListener('click', () => {
+  const cloud = byId('letters');
+  const available = Array.from(cloud.children).filter(tile => !tile.hidden);
+  const positions = available.map(tile => tile.style.gridArea);
+  const original = available.slice();
+  for (let index = available.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [available[index], available[other]] = [available[other], available[index]];
+  }
+  if (available.every((tile, index) => tile === original[index])) {
+    available.push(available.shift());
+  }
+  available.forEach((tile, index) => {
+    tile.style.gridArea = positions[index];
+    cloud.append(tile);
+  });
 });
 window.addEventListener('focus', () => refresh());
 window.addEventListener('storage', event => { if (demo && event.key === storageId) refresh(); });

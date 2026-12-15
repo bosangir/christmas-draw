@@ -4,7 +4,7 @@ Sixteen participants, sixteen letters. The eleven adults draw among adults, and 
 
 ## Try it locally
 
-Open index.html in your browser. The practice draw uses local browser storage and can be reset. It is independent of the shared draw.
+Open index.html in your browser. The practice draw uses local browser storage. It is independent of the shared draw.
 
 ## Set up the shared family draw
 
@@ -17,3 +17,7 @@ Open index.html in your browser. The practice draw uses local browser storage an
 The app uses one letter and one assignment per name, stored centrally. Open the family link in separate browser tabs for different family members sharing one device, or choose each name in turn in the same tab. The selected person's result survives reloads in the same tab. Keep the tab open or write the recipient down privately. Name selection is based on trust. Anyone with the link can claim an unused name. GitHub Pages and the web app may be public, so publishing the supplied roster can expose the first names and group labels.
 
 For a real cross-device rehearsal, use a separate Apps Script project so test picks leave the family draw untouched.
+
+## Shuffle and reset
+
+Participants can use **Shuffle letters** to rearrange the available letters on their screen. It does not change picks or assignments. To clear a shared draw, open the Apps Script project as its owner, select `resetDrawAsAdmin` in the editor and click **Run**. This clears all claims and assignments. Keep edit access to the script restricted to the draw administrator.

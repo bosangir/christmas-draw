@@ -56,3 +56,14 @@ function json(data) {
   return ContentService.createTextOutput(JSON.stringify(data))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+// Run manually from the Apps Script editor to start a new draw.
+function resetDrawAsAdmin() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    PropertiesService.getScriptProperties().deleteProperty('christmas-draw');
+  } finally {
+    lock.releaseLock();
+  }
+}
