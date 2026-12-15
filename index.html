@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Christmas Draw</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="draw.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="ornament" aria-hidden="true">✦ ❄ ✦</div>
+  <h1>The Christmas Draw</h1>
+  <p>Pick a letter to find out who you’ll buy a gift for.</p>
+  <p class="demo" id="demo" hidden>Practice draw · Picks are saved on this browser only.</p>
+</header>
+<div class="draw-layout">
+  <section class="names" aria-labelledby="name-title">
+    <h2 id="name-title">Choose your name</h2>
+    <fieldset><legend>Adults</legend><div class="people" id="adults"></div></fieldset>
+    <fieldset><legend>Children</legend><div class="people" id="children"></div></fieldset>
+  </section>
+  <section class="drawing" aria-labelledby="draw-title">
+    <div class="draw-header"><h2 id="draw-title">Pick a letter</h2><span id="remaining"></span></div>
+    <div id="letters" class="cloud"></div>
+    <div id="result" class="result" role="status" hidden></div>
+    <p id="status" role="status"></p>
+    <button id="retry" type="button" hidden>Try again</button>
+    <button id="reset" type="button" hidden>Reset practice draw</button>
+  </section>
+</div>
+</main>
+</body>
+</html>
