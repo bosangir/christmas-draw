@@ -17,18 +17,37 @@ function draw(claims, request) {
   }
   if (view.taken.includes(letter)) return { ...view, error: 'That letter was just taken. Choose another.' };
 
-  const group = people.map((_, index) => index).filter(index => (index < 11) === (giver < 11));
-  const remainingGivers = group.filter(index => index !== giver && !view.drawn.includes(index));
-  const availableRecipients = group.filter(index => !claims.some(pick => pick.recipient === index));
-  // With two or more people left, a complete pairing exists because each
-  // remaining giver is barred from at most one distinct recipient.
-  const candidates = availableRecipients.filter(recipient => recipient !== giver &&
-    (remainingGivers.length !== 1 ||
-      availableRecipients.some(other => other !== recipient && other !== remainingGivers[0])));
+  const remainingGivers = people.map((_, index) => index)
+    .filter(index => index !== giver && !view.drawn.includes(index));
+  const availableRecipients = people.map((_, index) => index)
+    .filter(index => !claims.some(pick => pick.recipient === index));
+  const candidates = availableRecipients.filter(recipient =>
+    eligible(giver, recipient) && canComplete(remainingGivers,
+      availableRecipients.filter(index => index !== recipient)));
   if (!candidates.length) return { ...view, error: 'The draw could not find a recipient. Tell the organiser.' };
   const recipient = candidates[Math.floor(Math.random() * candidates.length)];
   claims.push({ giver, letter, recipient, key });
   return { taken: [...view.taken, letter], drawn: [...view.drawn, giver], pick: { letter, recipient } };
+}
+
+function eligible(giver, recipient) {
+  return giver !== recipient && (giver < 11 || recipient < 11);
+}
+
+function canComplete(givers, recipients) {
+  const matched = new Map();
+  function findRecipient(giver, visited) {
+    for (const recipient of recipients) {
+      if (!eligible(giver, recipient) || visited.has(recipient)) continue;
+      visited.add(recipient);
+      if (!matched.has(recipient) || findRecipient(matched.get(recipient), visited)) {
+        matched.set(recipient, giver);
+        return true;
+      }
+    }
+    return false;
+  }
+  return givers.every(giver => findRecipient(giver, new Set()));
 }
 
 function doGet() {

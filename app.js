@@ -1,6 +1,6 @@
 const byId = id => document.getElementById(id);
 const demo = !DRAW_ENDPOINT;
-const storageId = demo ? 'christmas-draw-practice' : 'christmas-draw:' + DRAW_ENDPOINT;
+const storageId = demo ? 'christmas-draw-practice-mixed' : 'christmas-draw:' + DRAW_ENDPOINT;
 let giver = null;
 let busy = false;
 let refreshing = false;

@@ -1,6 +1,6 @@
 # The Christmas Draw
 
-Sixteen participants, sixteen letters. The eleven adults draw among adults, and the five children draw among children. Every participant gives and receives one gift. The letter makes the pick, and the server chooses a random eligible recipient while preserving a valid draw for the people still waiting.
+Sixteen participants, sixteen letters. Adults can draw adults or children. Children draw adults. Every participant gives and receives one gift. The letter makes the pick, and the server chooses a random eligible recipient while preserving a valid draw for the people still waiting.
 
 ## Try it locally
 
