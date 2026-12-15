@@ -81,7 +81,17 @@ function resetDrawAsAdmin() {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    PropertiesService.getScriptProperties().deleteProperty('christmas-draw');
+    const properties = PropertiesService.getScriptProperties();
+    const previous = properties.getProperty('christmas-draw') || '[]';
+    const retained = JSON.parse(properties.getProperty('christmas-draw-retained') || '[]');
+    const claims = JSON.parse(previous);
+    const next = retained.map(pick =>
+      claims.find(claim => claim.giver === pick.giver &&
+        claim.recipient === pick.recipient && claim.letter === pick.letter) || pick);
+    properties.setProperties({
+      'christmas-draw-backup': previous,
+      'christmas-draw': JSON.stringify(next)
+    });
   } finally {
     lock.releaseLock();
   }
