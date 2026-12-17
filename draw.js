@@ -8,9 +8,8 @@ function draw(claims, request) {
   const { giver, letter, key } = request;
   if (!Number.isInteger(giver) || !people[giver]) return view;
   const previous = claims.find(pick => pick.giver === giver);
-  if (previous) {
-    return previous.key === key ? { ...view, pick: { letter: previous.letter, recipient: previous.recipient } } : view;
-  }
+  // A name keeps its pick for good, so it shows on any browser or device that selects it.
+  if (previous) return { ...view, pick: { letter: previous.letter, recipient: previous.recipient } };
   if (!letter) return view;
   if (typeof key !== 'string' || !/^[a-f0-9]{32}$/.test(key) || !letters.includes(letter)) {
     return { ...view, error: 'Choose a name and a letter to draw.' };

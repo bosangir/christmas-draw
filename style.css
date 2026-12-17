@@ -17,6 +17,7 @@ legend { font-size: .85rem; font-weight: 700; color: #715335; margin-bottom: 8px
 label { display: flex; gap: 6px; align-items: center; background: #fffdf6; border: 1px solid #e6d9bb; border-radius: 8px; padding: 8px 6px; cursor: pointer; }
 label:has(:checked) { background: #deebdc; border-color: #467757; }
 label:has(:disabled) { opacity: .58; cursor: default; }
+label.drawn::after { content: "✓"; margin-left: auto; color: #467757; font-weight: 700; }
 input { accent-color: #21573d; margin: 0 0 0 2px; }
 .draw-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 #remaining { color: #715335; font-size: .85rem; }

@@ -2,18 +2,6 @@ const byId = id => document.getElementById(id);
 const demo = !DRAW_ENDPOINT;
 const storageId = demo ? 'christmas-draw-practice-mixed' : 'christmas-draw:' + DRAW_ENDPOINT;
 
-// Release the organiser's practice pick once per browser, keeping all other claims.
-if (demo && !localStorage.getItem(storageId + ':tally-practice-released')) {
-  const prior = JSON.parse(localStorage.getItem(storageId) || '[]');
-  const tally = people.indexOf('Tally');
-  const testPick = prior.find(pick => pick.giver === tally);
-  if (testPick) {
-    localStorage.setItem(storageId + ':tally-practice-backup', JSON.stringify(testPick));
-    localStorage.setItem(storageId, JSON.stringify(prior.filter(pick => pick.giver !== tally)));
-  }
-  localStorage.setItem(storageId + ':tally-practice-released', 'yes');
-}
-
 let giver = null;
 let busy = false;
 let refreshing = false;
@@ -27,6 +15,7 @@ if (!key) {
 }
 
 byId('demo').hidden = !demo;
+byId('shared').hidden = demo;
 
 const radios = people.map((name, index) => {
   const label = document.createElement('label');
@@ -68,7 +57,8 @@ function render() {
   const alreadyDrawn = view.drawn.includes(giver);
   radios.forEach((radio, index) => {
     radio.checked = index === giver;
-    radio.disabled = busy || (view.drawn.includes(index) && index !== giver);
+    radio.disabled = busy;
+    radio.parentElement.classList.toggle('drawn', view.drawn.includes(index));
   });
   tiles.forEach((tile, index) => {
     tile.hidden = view.taken.includes(letters[index]);
@@ -85,7 +75,7 @@ function render() {
   }
   byId('status').textContent = view.error || (busy ? 'Opening your letter…' :
     !ready ? 'Loading the draw…' :
-    view.pick ? 'Keep your recipient a Christmas surprise.' :
+    view.pick ? `${people[giver]} drew letter ${view.pick.letter}. Keep it a Christmas surprise.` :
     alreadyDrawn ? 'This name has already drawn a letter.' :
     !available ? 'Everyone has drawn a letter.' :
     giver === null ? 'Select your name to unlock the letters.' : 'Choose any available letter.');
