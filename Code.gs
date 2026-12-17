@@ -5,11 +5,14 @@ const letters = [...'ABCDEFGHIJKLMNOP'];
 
 function draw(claims, request) {
   const view = { taken: claims.map(pick => pick.letter), drawn: claims.map(pick => pick.giver) };
-  const { giver, letter, key } = request;
+  const { giver, letter, key, keys } = request;
   if (!Number.isInteger(giver) || !people[giver]) return view;
   const previous = claims.find(pick => pick.giver === giver);
-  // A name keeps its pick for good, so it shows on any browser or device that selects it.
-  if (previous) return { ...view, pick: { letter: previous.letter, recipient: previous.recipient } };
+  // A result stays secret: only the device that drew it holds the key that shows it again.
+  if (previous) {
+    const owned = previous.key === key || (Array.isArray(keys) && keys.includes(previous.key));
+    return owned ? { ...view, pick: { letter: previous.letter, recipient: previous.recipient } } : view;
+  }
   if (!letter) return view;
   if (typeof key !== 'string' || !/^[a-f0-9]{32}$/.test(key) || !letters.includes(letter)) {
     return { ...view, error: 'Choose a name and a letter to draw.' };

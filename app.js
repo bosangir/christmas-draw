@@ -7,12 +7,18 @@ let busy = false;
 let refreshing = false;
 let ready = false;
 let view = { taken: [], drawn: [] };
-let key = sessionStorage.getItem(storageId + ':key');
-if (!key) {
-  key = Array.from(crypto.getRandomValues(new Uint8Array(16)),
-    byte => byte.toString(16).padStart(2, '0')).join('');
-  sessionStorage.setItem(storageId + ':key', key);
+// This device's secret keys. Only a device holding a pick's key can see that pick again.
+// Keys from tabs opened before keys were kept for good are adopted here.
+const keysId = storageId + ':keys';
+const keys = JSON.parse(localStorage.getItem(keysId) || '[]');
+const tabKey = sessionStorage.getItem(storageId + ':key');
+if (tabKey && !keys.includes(tabKey)) keys.push(tabKey);
+if (!keys.length) {
+  keys.push(Array.from(crypto.getRandomValues(new Uint8Array(16)),
+    byte => byte.toString(16).padStart(2, '0')).join(''));
 }
+localStorage.setItem(keysId, JSON.stringify(keys));
+const key = keys[0];
 
 byId('demo').hidden = !demo;
 byId('shared').hidden = demo;
@@ -76,7 +82,7 @@ function render() {
   byId('status').textContent = view.error || (busy ? 'Opening your letter…' :
     !ready ? 'Loading the draw…' :
     view.pick ? `${people[giver]} drew letter ${view.pick.letter}. Keep it a Christmas surprise.` :
-    alreadyDrawn ? 'This name has already drawn a letter.' :
+    alreadyDrawn ? `${people[giver]} has already drawn. The result is secret and only shows on the device that drew it.` :
     !available ? 'Everyone has drawn a letter.' :
     giver === null ? 'Select your name to unlock the letters.' : 'Choose any available letter.');
   byId('retry').hidden = ready || !view.error;
@@ -109,7 +115,7 @@ async function refresh(letter) {
   refreshing = true;
   try {
     render();
-    const updated = await requestDraw({ giver: selectedGiver, letter, key });
+    const updated = await requestDraw({ giver: selectedGiver, letter, key, keys });
     if (giver !== selectedGiver || requestNumber !== refreshNumber) return;
     if (updated.taken && updated.drawn) {
       view = updated;
