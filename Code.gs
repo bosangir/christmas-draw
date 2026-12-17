@@ -30,6 +30,10 @@ function draw(claims, request) {
 }
 
 const excludedRecipients = {
+  Joan: ['Tim'],
+  Tim: ['Joan'],
+  Emmanuel: ['EllyJoy'],
+  EllyJoy: ['Emmanuel'],
   Abraham: ['Francisca'],
   Gianna: ['Joan', 'Tim'],
   Jeremy: ['Joan', 'Tim'],
