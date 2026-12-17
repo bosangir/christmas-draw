@@ -30,8 +30,18 @@ function draw(claims, request) {
   return { taken: [...view.taken, letter], drawn: [...view.drawn, giver], pick: { letter, recipient } };
 }
 
+const excludedRecipients = {
+  Abraham: ['Francisca'],
+  Gianna: ['Joan', 'Tim'],
+  Jeremy: ['Joan', 'Tim'],
+  Tally: ['Dennis'],
+  Elsie: ['Dennis'],
+  Victoria: ['Emmanuel', 'EllyJoy']
+};
+
 function eligible(giver, recipient) {
-  return giver !== recipient && (giver < 11 || recipient < 11);
+  return giver !== recipient && (giver < 11 || recipient < 11) &&
+    !(excludedRecipients[people[giver]] || []).includes(people[recipient]);
 }
 
 function canComplete(givers, recipients) {
