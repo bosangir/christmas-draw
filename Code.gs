@@ -48,8 +48,11 @@ const excludedRecipients = {
   Victoria: ['Emmanuel', 'EllyJoy']
 };
 
+// Who each person drew last year. The server fills this in from its private records.
+const lastRecipient = new Map();
+
 function eligible(giver, recipient) {
-  return giver !== recipient && !(isChild(giver) && isChild(recipient)) &&
+  return giver !== recipient && lastRecipient.get(giver) !== recipient && !(isChild(giver) && isChild(recipient)) &&
     !(excludedRecipients[people[giver]] || []).includes(people[recipient]);
 }
 
@@ -71,6 +74,7 @@ function canComplete(givers, recipients) {
 
 // Each year has its own storage, so earlier draws stay archived in the script properties.
 const DRAW_ID = 'christmas-draw-2027';
+const LAST_DRAW_ID = 'christmas-draw'; // 2026
 
 function doGet() {
   return json({ ready: true });
@@ -82,6 +86,8 @@ function doPost(event) {
     lock.waitLock(10000);
     const properties = PropertiesService.getScriptProperties();
     const claims = JSON.parse(properties.getProperty(DRAW_ID) || '[]');
+    JSON.parse(properties.getProperty(LAST_DRAW_ID) || '[]')
+      .forEach(pick => lastRecipient.set(pick.giver, pick.recipient));
     const count = claims.length;
     const result = draw(claims, JSON.parse(event.postData.contents));
     if (claims.length !== count) properties.setProperty(DRAW_ID, JSON.stringify(claims));

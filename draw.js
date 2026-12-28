@@ -48,8 +48,11 @@ const excludedRecipients = {
   Victoria: ['Emmanuel', 'EllyJoy']
 };
 
+// Who each person drew last year. The server fills this in from its private records.
+const lastRecipient = new Map();
+
 function eligible(giver, recipient) {
-  return giver !== recipient && !(isChild(giver) && isChild(recipient)) &&
+  return giver !== recipient && lastRecipient.get(giver) !== recipient && !(isChild(giver) && isChild(recipient)) &&
     !(excludedRecipients[people[giver]] || []).includes(people[recipient]);
 }
 
