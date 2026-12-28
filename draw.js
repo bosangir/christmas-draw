@@ -1,7 +1,10 @@
 const people = ['Margaret', 'Francisca', 'Joan', 'Tim', 'Dennis', 'Ben',
   'Emmanuel', 'EllyJoy', 'Ivy', 'Davyne', 'Abraham', 'Gianna', 'Tally',
-  'Jeremy', 'Elsie', 'Victoria'];
-const letters = [...'ABCDEFGHIJKLMNOP'];
+  'Jeremy', 'Elsie', 'Victoria', 'Edigar'];
+// Add new people at the end: saved picks refer to people by position.
+const children = ['Gianna', 'Tally', 'Jeremy', 'Elsie', 'Victoria'];
+const isChild = index => children.includes(people[index]);
+const letters = [...'ABCDEFGHIJKLMNOPQ'];
 
 function draw(claims, request) {
   const view = { taken: claims.map(pick => pick.letter), drawn: claims.map(pick => pick.giver) };
@@ -46,7 +49,7 @@ const excludedRecipients = {
 };
 
 function eligible(giver, recipient) {
-  return giver !== recipient && (giver < 11 || recipient < 11) &&
+  return giver !== recipient && !(isChild(giver) && isChild(recipient)) &&
     !(excludedRecipients[people[giver]] || []).includes(people[recipient]);
 }
 

@@ -1,7 +1,10 @@
 const people = ['Margaret', 'Francisca', 'Joan', 'Tim', 'Dennis', 'Ben',
   'Emmanuel', 'EllyJoy', 'Ivy', 'Davyne', 'Abraham', 'Gianna', 'Tally',
-  'Jeremy', 'Elsie', 'Victoria'];
-const letters = [...'ABCDEFGHIJKLMNOP'];
+  'Jeremy', 'Elsie', 'Victoria', 'Edigar'];
+// Add new people at the end: saved picks refer to people by position.
+const children = ['Gianna', 'Tally', 'Jeremy', 'Elsie', 'Victoria'];
+const isChild = index => children.includes(people[index]);
+const letters = [...'ABCDEFGHIJKLMNOPQ'];
 
 function draw(claims, request) {
   const view = { taken: claims.map(pick => pick.letter), drawn: claims.map(pick => pick.giver) };
@@ -46,7 +49,7 @@ const excludedRecipients = {
 };
 
 function eligible(giver, recipient) {
-  return giver !== recipient && (giver < 11 || recipient < 11) &&
+  return giver !== recipient && !(isChild(giver) && isChild(recipient)) &&
     !(excludedRecipients[people[giver]] || []).includes(people[recipient]);
 }
 
@@ -66,6 +69,9 @@ function canComplete(givers, recipients) {
   return givers.every(giver => findRecipient(giver, new Set()));
 }
 
+// Each year has its own storage, so earlier draws stay archived in the script properties.
+const DRAW_ID = 'christmas-draw-2027';
+
 function doGet() {
   return json({ ready: true });
 }
@@ -75,10 +81,10 @@ function doPost(event) {
   try {
     lock.waitLock(10000);
     const properties = PropertiesService.getScriptProperties();
-    const claims = JSON.parse(properties.getProperty('christmas-draw') || '[]');
+    const claims = JSON.parse(properties.getProperty(DRAW_ID) || '[]');
     const count = claims.length;
     const result = draw(claims, JSON.parse(event.postData.contents));
-    if (claims.length !== count) properties.setProperty('christmas-draw', JSON.stringify(claims));
+    if (claims.length !== count) properties.setProperty(DRAW_ID, JSON.stringify(claims));
     return json(result);
   } catch (error) {
     return json({ error: 'The draw is temporarily unavailable. Please try again.' });
@@ -98,15 +104,15 @@ function resetDrawAsAdmin() {
   lock.waitLock(10000);
   try {
     const properties = PropertiesService.getScriptProperties();
-    const previous = properties.getProperty('christmas-draw') || '[]';
-    const retained = JSON.parse(properties.getProperty('christmas-draw-retained') || '[]');
+    const previous = properties.getProperty(DRAW_ID) || '[]';
+    const retained = JSON.parse(properties.getProperty(DRAW_ID + '-retained') || '[]');
     const claims = JSON.parse(previous);
     const next = retained.map(pick =>
       claims.find(claim => claim.giver === pick.giver &&
         claim.recipient === pick.recipient && claim.letter === pick.letter) || pick);
     properties.setProperties({
-      'christmas-draw-backup': previous,
-      'christmas-draw': JSON.stringify(next)
+      [DRAW_ID + '-backup']: previous,
+      [DRAW_ID]: JSON.stringify(next)
     });
   } finally {
     lock.releaseLock();

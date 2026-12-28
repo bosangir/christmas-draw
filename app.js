@@ -1,6 +1,6 @@
 const byId = id => document.getElementById(id);
 const demo = !DRAW_ENDPOINT;
-const storageId = demo ? 'christmas-draw-practice-mixed' : 'christmas-draw:' + DRAW_ENDPOINT;
+const storageId = demo ? 'christmas-draw-practice-2027' : 'christmas-draw:' + DRAW_ENDPOINT;
 
 let giver = null;
 let busy = false;
@@ -37,12 +37,12 @@ const radios = people.map((name, index) => {
     refresh();
   });
   label.append(input, name);
-  byId(index < 11 ? 'adults' : 'children').append(label);
+  byId(isChild(index) ? 'children' : 'adults').append(label);
   return input;
 });
 
 const colours = ['#9e302d', '#2c6548', '#78511d', '#28584e'];
-const sizes = [61, 43, 53, 48, 47, 59, 44, 63, 54, 41, 62, 49, 42, 63, 51, 56];
+const sizes = [61, 43, 53, 48, 47, 59, 44, 63, 54, 41, 62, 49, 42, 63, 51, 56, 50];
 const tiles = letters.map((letter, index) => {
   const tile = document.createElement('button');
   tile.type = 'button';

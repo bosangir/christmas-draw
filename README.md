@@ -1,6 +1,6 @@
 # The Christmas Draw
 
-Sixteen participants, sixteen letters. Adults can draw adults or children. Children draw adults. Every participant gives and receives one gift. The letter makes the pick, and the server chooses a random eligible recipient while preserving a valid draw for the people still waiting.
+Seventeen participants, seventeen letters. Adults can draw adults or children. Children draw adults. Every participant gives and receives one gift. The letter makes the pick, and the server chooses a random eligible recipient while preserving a valid draw for the people still waiting.
 
 ## Try it locally
 
@@ -20,4 +20,4 @@ For a real cross-device rehearsal, use a separate Apps Script project so test pi
 
 ## Shuffle and reset
 
-Participants can use **Shuffle letters** to rearrange the available letters on their screen. It does not change picks or assignments. To clear a shared draw, open the Apps Script project as its owner, select `resetDrawAsAdmin` in the editor and click **Run**. This clears all claims and assignments. Keep edit access to the script restricted to the draw administrator.
+Participants can use **Shuffle letters** to rearrange the available letters on their screen. It does not change picks or assignments. To clear a shared draw, open the Apps Script project as its owner, select `resetDrawAsAdmin` in the editor and click **Run**. This clears all claims and assignments. Each year's picks are stored under their own `DRAW_ID` in Code.gs, so changing it starts a new draw and leaves earlier years archived in the script properties. Keep edit access to the script restricted to the draw administrator.
